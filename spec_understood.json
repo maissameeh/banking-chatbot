@@ -1,0 +1,799 @@
+{
+ "spec_md_sha256": "361208e380856eafeb00f655cbdabeea55cf3da7ad30c3b5969f4f64d0e33001",
+ "understood": {
+  "title": {
+   "ar": "مساعد فتح الحساب",
+   "en": "Account opening assistant"
+  },
+  "intro": {
+   "ar": "سأساعدك في فتح حساب بنكي جديد. لن يتم إرسال أي شيء إلى البنك دون مراجعتك وموافقتك. القرار بيد البنك.",
+   "en": "I'll help you open a new bank account. Nothing will be sent to the bank without your review and agreement. The bank makes the decision."
+  },
+  "forbidden_words": [
+   "opened",
+   "تم الفتح",
+   "approved",
+   "تمت الموافقة",
+   "rejected",
+   "fees",
+   "رسوم",
+   "interest rate is",
+   "معدل الفائدة",
+   "minimum balance",
+   "الحد الأدنى للرصيد",
+   "password",
+   "كلمة المرور",
+   "PIN",
+   "رمز التعريف الشخصي",
+   "one-time code",
+   "رمز لمرة واحدة"
+  ],
+  "consent": {
+   "ar": "أؤكد أن المعلومات التي قدمتها صحيحة وأوافق على مشاركتها مع البنك لفتح حسابي.",
+   "en": "I confirm that the information I gave is true, and I agree to share it with the bank so it can open my account."
+  },
+  "sections": [
+   {
+    "key": "account",
+    "title": {
+     "ar": "الحساب",
+     "en": "Account"
+    }
+   },
+   {
+    "key": "your_details",
+    "title": {
+     "ar": "تفاصيلك",
+     "en": "Your details"
+    }
+   },
+   {
+    "key": "address_and_contact",
+    "title": {
+     "ar": "العنوان وبيانات الاتصال",
+     "en": "Address and contact"
+    }
+   },
+   {
+    "key": "work_and_money",
+    "title": {
+     "ar": "العمل والمال",
+     "en": "Work and money"
+    }
+   },
+   {
+    "key": "compliance",
+    "title": {
+     "ar": "الامتثال",
+     "en": "Compliance"
+    }
+   }
+  ],
+  "questions": [
+   {
+    "key": "account_type",
+    "section": "account",
+    "type": "choice",
+    "label": {
+     "ar": "نوع الحساب",
+     "en": "Account type"
+    },
+    "question": {
+     "ar": "ما نوع الحساب الذي تود فتحه؟",
+     "en": "What type of account would you like to open?"
+    },
+    "required": true,
+    "options": [
+     {
+      "value": "current_account",
+      "label": {
+       "ar": "حساب جاري",
+       "en": "Current account"
+      }
+     },
+     {
+      "value": "savings_account",
+      "label": {
+       "ar": "حساب توفير",
+       "en": "Savings account"
+      }
+     }
+    ],
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "currency",
+    "section": "account",
+    "type": "choice",
+    "label": {
+     "ar": "العملة",
+     "en": "Currency"
+    },
+    "question": {
+     "ar": "ما هي العملة التي ترغب في استخدامها؟",
+     "en": "What currency would you like to use?"
+    },
+    "required": true,
+    "options": [
+     {
+      "value": "jod",
+      "label": {
+       "ar": "دينار أردني",
+       "en": "Jordanian dinar (JOD)"
+      }
+     },
+     {
+      "value": "usd",
+      "label": {
+       "ar": "دولار أمريكي",
+       "en": "US dollar (USD)"
+      }
+     },
+     {
+      "value": "eur",
+      "label": {
+       "ar": "يورو",
+       "en": "Euro (EUR)"
+      }
+     }
+    ],
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "purpose_of_account",
+    "section": "account",
+    "type": "choice",
+    "label": {
+     "ar": "غرض الحساب",
+     "en": "Purpose of the account"
+    },
+    "question": {
+     "ar": "ما هو غرض الحساب؟",
+     "en": "What is the purpose of the account?"
+    },
+    "required": true,
+    "options": [
+     {
+      "value": "receiving_salary",
+      "label": {
+       "ar": "استلام الراتب",
+       "en": "Receiving salary"
+      }
+     },
+     {
+      "value": "daily_spending",
+      "label": {
+       "ar": "النفقات اليومية",
+       "en": "Daily spending"
+      }
+     },
+     {
+      "value": "saving",
+      "label": {
+       "ar": "الادخار",
+       "en": "Saving"
+      }
+     },
+     {
+      "value": "business_transactions",
+      "label": {
+       "ar": "المعاملات التجارية",
+       "en": "Business transactions"
+      }
+     },
+     {
+      "value": "other",
+      "label": {
+       "ar": "أخرى",
+       "en": "Other"
+      }
+     }
+    ],
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "full_name",
+    "section": "your_details",
+    "type": "name",
+    "label": {
+     "ar": "الاسم الكامل",
+     "en": "Full name"
+    },
+    "question": {
+     "ar": "ما هو اسمك الكامل كما في الهوية؟",
+     "en": "What is your full name as on the ID?"
+    },
+    "required": true,
+    "confirm": true,
+    "sensitive": false
+   },
+   {
+    "key": "date_of_birth",
+    "section": "your_details",
+    "type": "date",
+    "label": {
+     "ar": "تاريخ الميلاد",
+     "en": "Date of birth"
+    },
+    "question": {
+     "ar": "ما هو تاريخ ميلادك؟",
+     "en": "What is your date of birth?"
+    },
+    "required": true,
+    "min_age": 18,
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "nationality",
+    "section": "your_details",
+    "type": "choice",
+    "label": {
+     "ar": "الجنسية",
+     "en": "Nationality"
+    },
+    "question": {
+     "ar": "ما هي جنسيتك؟",
+     "en": "What is your nationality?"
+    },
+    "required": true,
+    "options": [
+     {
+      "value": "jordanian",
+      "label": {
+       "ar": "أردني",
+       "en": "Jordanian"
+      }
+     },
+     {
+      "value": "other",
+      "label": {
+       "ar": "أخرى",
+       "en": "Other"
+      }
+     }
+    ],
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "national_id_number",
+    "section": "your_details",
+    "type": "national_id",
+    "label": {
+     "ar": "رقم الهوية الوطنية",
+     "en": "National ID number"
+    },
+    "question": {
+     "ar": "ما هو رقم الهوية الوطنية الأردنية الخاص بك؟",
+     "en": "What is your Jordanian national ID number?"
+    },
+    "required": true,
+    "ask_if": {
+     "field": "nationality",
+     "equals": "jordanian"
+    },
+    "confirm": false,
+    "sensitive": true,
+    "why": {
+     "ar": "يجب على البنك التحقق من هوية كل عميل بموجب القانون.",
+     "en": "The bank must verify the identity of every customer by law."
+    }
+   },
+   {
+    "key": "passport_number",
+    "section": "your_details",
+    "type": "passport",
+    "label": {
+     "ar": "رقم جواز السفر",
+     "en": "Passport number"
+    },
+    "question": {
+     "ar": "ما هو رقم جواز سفرك؟",
+     "en": "What is your passport number?"
+    },
+    "required": true,
+    "ask_if": {
+     "field": "nationality",
+     "equals": "other"
+    },
+    "confirm": false,
+    "sensitive": true
+   },
+   {
+    "key": "city_of_residence",
+    "section": "address_and_contact",
+    "type": "text",
+    "label": {
+     "ar": "المدينة السكنية",
+     "en": "City of residence"
+    },
+    "question": {
+     "ar": "في أي مدينة تقيم؟",
+     "en": "Which city do you reside in?"
+    },
+    "required": true,
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "full_address",
+    "section": "address_and_contact",
+    "type": "text",
+    "label": {
+     "ar": "العنوان الكامل",
+     "en": "Full address"
+    },
+    "question": {
+     "ar": "ما هو عنوانك الكامل؟",
+     "en": "What is your full address?"
+    },
+    "required": true,
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "mobile_number",
+    "section": "address_and_contact",
+    "type": "phone",
+    "label": {
+     "ar": "رقم الهاتف المحمول",
+     "en": "Mobile number"
+    },
+    "question": {
+     "ar": "ما هو رقم هاتفك المحمول (صيغة أردنية)؟",
+     "en": "What is your mobile number (Jordanian format)?"
+    },
+    "required": true,
+    "confirm": false,
+    "sensitive": false,
+    "why": {
+     "ar": "كي يتمكن البنك من الاتصال بك بشأن الطلب.",
+     "en": "So the bank can contact you about the request."
+    }
+   },
+   {
+    "key": "email_address",
+    "section": "address_and_contact",
+    "type": "email",
+    "label": {
+     "ar": "عنوان البريد الإلكتروني",
+     "en": "Email address"
+    },
+    "question": {
+     "ar": "ما هو عنوان بريدك الإلكتروني؟",
+     "en": "What is your email address?"
+    },
+    "required": true,
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "employment_status",
+    "section": "work_and_money",
+    "type": "choice",
+    "label": {
+     "ar": "حالة التوظيف",
+     "en": "Employment status"
+    },
+    "question": {
+     "ar": "ما هي حالة التوظيف الحالية لك؟",
+     "en": "What is your current employment status?"
+    },
+    "required": true,
+    "options": [
+     {
+      "value": "salaried_employee",
+      "label": {
+       "ar": "موظف براتب",
+       "en": "Salaried employee"
+      }
+     },
+     {
+      "value": "self_employed",
+      "label": {
+       "ar": "عمل حر",
+       "en": "Self-employed"
+      }
+     },
+     {
+      "value": "retired",
+      "label": {
+       "ar": "متقاعد",
+       "en": "Retired"
+      }
+     },
+     {
+      "value": "student",
+      "label": {
+       "ar": "طالب",
+       "en": "Student"
+      }
+     },
+     {
+      "value": "not_working",
+      "label": {
+       "ar": "غير عامل",
+       "en": "Not working"
+      }
+     }
+    ],
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "employer_name",
+    "section": "work_and_money",
+    "type": "text",
+    "label": {
+     "ar": "اسم صاحب العمل",
+     "en": "Employer name"
+    },
+    "question": {
+     "ar": "ما هو اسم صاحب العمل؟",
+     "en": "What is the name of your employer?"
+    },
+    "required": true,
+    "ask_if": {
+     "field": "employment_status",
+     "equals": "salaried_employee"
+    },
+    "confirm": true,
+    "sensitive": false
+   },
+   {
+    "key": "job_title",
+    "section": "work_and_money",
+    "type": "text",
+    "label": {
+     "ar": "المسمى الوظيفي",
+     "en": "Job title"
+    },
+    "question": {
+     "ar": "ما هو مسماك الوظيفي؟",
+     "en": "What is your job title?"
+    },
+    "required": true,
+    "ask_if": {
+     "field": "employment_status",
+     "equals": "salaried_employee"
+    },
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "type_of_business",
+    "section": "work_and_money",
+    "type": "text",
+    "label": {
+     "ar": "نوع العمل",
+     "en": "Type of business"
+    },
+    "question": {
+     "ar": "ما هو نوع عملك؟",
+     "en": "What is your type of business?"
+    },
+    "required": true,
+    "ask_if": {
+     "field": "employment_status",
+     "equals": "self_employed"
+    },
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "main_source_of_money",
+    "section": "work_and_money",
+    "type": "choice",
+    "label": {
+     "ar": "المصدر الرئيسي للأموال",
+     "en": "Main source of money"
+    },
+    "question": {
+     "ar": "ما هو المصدر الرئيسي للأموال في الحساب؟",
+     "en": "What is the main source of money in the account?"
+    },
+    "required": true,
+    "options": [
+     {
+      "value": "salary",
+      "label": {
+       "ar": "راتب",
+       "en": "Salary"
+      }
+     },
+     {
+      "value": "business_income",
+      "label": {
+       "ar": "دخل تجاري",
+       "en": "Business income"
+      }
+     },
+     {
+      "value": "pension",
+      "label": {
+       "ar": "معاش",
+       "en": "Pension"
+      }
+     },
+     {
+      "value": "family_support",
+      "label": {
+       "ar": "دعم عائلي",
+       "en": "Family support"
+      }
+     },
+     {
+      "value": "investments",
+      "label": {
+       "ar": "استثمارات",
+       "en": "Investments"
+      }
+     },
+     {
+      "value": "other",
+      "label": {
+       "ar": "أخرى",
+       "en": "Other"
+      }
+     }
+    ],
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "expected_deposits_per_month",
+    "section": "work_and_money",
+    "type": "choice",
+    "label": {
+     "ar": "إجمالي الودائع المتوقعة شهريًا",
+     "en": "Expected total deposits per month"
+    },
+    "question": {
+     "ar": "ما هو إجمالي الودائع المتوقعة شهريًا؟",
+     "en": "What are the expected total deposits per month?"
+    },
+    "required": true,
+    "options": [
+     {
+      "value": "up_to_1000",
+      "label": {
+       "ar": "حتى 1000 دينار أردني",
+       "en": "Up to 1,000 JOD"
+      }
+     },
+     {
+      "value": "1000_to_5000",
+      "label": {
+       "ar": "1000 إلى 5000 دينار أردني",
+       "en": "1,000 to 5,000 JOD"
+      }
+     },
+     {
+      "value": "more_than_5000",
+      "label": {
+       "ar": "أكثر من 5000 دينار أردني",
+       "en": "More than 5,000 JOD"
+      }
+     }
+    ],
+    "confirm": false,
+    "sensitive": false,
+    "why": {
+     "ar": "مطلوب من البنوك حسب القانون لمعرفة كيفية استخدام الحساب.",
+     "en": "Banks are required by law to understand how an account will be used."
+    }
+   },
+   {
+    "key": "tax_resident_outside_jordan",
+    "section": "compliance",
+    "type": "yes_no",
+    "label": {
+     "ar": "مقيم ضريبي خارج الأردن",
+     "en": "Tax resident outside Jordan"
+    },
+    "question": {
+     "ar": "هل أنت مقيم ضريبي لدولة غير الأردن؟",
+     "en": "Are you a tax resident of any country other than Jordan?"
+    },
+    "required": true,
+    "confirm": false,
+    "sensitive": false,
+    "help": {
+     "ar": "الإقامة الضريبية هي الدولة التي تدفع فيها ضريبة الدخل.",
+     "en": "Tax residency is the country where you pay income tax."
+    }
+   },
+   {
+    "key": "other_country_name",
+    "section": "compliance",
+    "type": "text",
+    "label": {
+     "ar": "اسم الدولة الأخرى",
+     "en": "Other country name"
+    },
+    "question": {
+     "ar": "ما هو اسم الدولة الأخرى؟",
+     "en": "What is the name of the other country?"
+    },
+    "required": true,
+    "ask_if": {
+     "field": "tax_resident_outside_jordan",
+     "equals": true
+    },
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "tax_identification_number",
+    "section": "compliance",
+    "type": "text",
+    "label": {
+     "ar": "رقم التعريف الضريبي",
+     "en": "Tax identification number"
+    },
+    "question": {
+     "ar": "ما هو رقم التعريف الضريبي في هذه الدولة؟",
+     "en": "What is the tax identification number in that country?"
+    },
+    "required": true,
+    "ask_if": {
+     "field": "tax_resident_outside_jordan",
+     "equals": true
+    },
+    "confirm": false,
+    "sensitive": true
+   },
+   {
+    "key": "pep",
+    "section": "compliance",
+    "type": "yes_no",
+    "label": {
+     "ar": "شخص مكشوف سياسياً",
+     "en": "Politically exposed person (PEP)"
+    },
+    "question": {
+     "ar": "هل أنت أو أحد أفراد أسرتك المقربين شخص مكشوف سياسياً؟",
+     "en": "Are you, or a close family member, a politically exposed person (PEP)?"
+    },
+    "required": true,
+    "confirm": false,
+    "sensitive": false,
+    "help": {
+     "ar": "المكشوف سياسياً هو من يحمل أو حمل دورًا عامًا بارزًا.",
+     "en": "A PEP is someone who holds or held a senior public role."
+    }
+   },
+   {
+    "key": "acts_on_own_behalf",
+    "section": "compliance",
+    "type": "choice",
+    "label": {
+     "ar": "العمل نيابة عن الآخرين",
+     "en": "Acts on own behalf"
+    },
+    "question": {
+     "ar": "هل تتصرف نيابة عن نفسك أم عن شخص آخر؟",
+     "en": "Do you act on your behalf or for someone else?"
+    },
+    "required": true,
+    "options": [
+     {
+      "value": "own_behalf",
+      "label": {
+       "ar": "نيابة عن نفسي",
+       "en": "On my own behalf"
+      }
+     },
+     {
+      "value": "for_someone_else",
+      "label": {
+       "ar": "لصالح شخص آخر",
+       "en": "For someone else"
+      }
+     }
+    ],
+    "confirm": false,
+    "sensitive": false
+   },
+   {
+    "key": "online_for_own_behalf_warning",
+    "section": "compliance",
+    "type": "text",
+    "label": {
+     "ar": "تحذير التقديم للغير عبر الإنترنت",
+     "en": "Online application for someone else warning"
+    },
+    "question": {
+     "ar": "عذرًا، لا يمكن تقديم الطلب نيابة عن شخص آخر عبر الإنترنت. يُرجى زيارة الفرع.",
+     "en": "Sorry, this online application cannot be submitted for someone else. Please visit a branch."
+    },
+    "required": true,
+    "ask_if": {
+     "field": "acts_on_own_behalf",
+     "equals": "for_someone_else"
+    },
+    "confirm": false,
+    "sensitive": false
+   }
+  ],
+  "documents": [
+   {
+    "type": "national_id_copy",
+    "name": {
+     "ar": "صورة الهوية الوطنية",
+     "en": "National ID copy"
+    },
+    "needed_if": {
+     "field": "nationality",
+     "equals": "jordanian"
+    },
+    "read": [
+     "full_name",
+     "national_id_number",
+     "date_of_birth"
+    ],
+    "sets": [
+     {
+      "field": "nationality",
+      "value": "jordanian"
+     }
+    ],
+    "offer_in_section": "your_details"
+   },
+   {
+    "type": "passport_copy",
+    "name": {
+     "ar": "صورة جواز السفر",
+     "en": "Passport copy"
+    },
+    "needed_if": {
+     "field": "nationality",
+     "equals": "other"
+    },
+    "read": [],
+    "sets": []
+   },
+   {
+    "type": "residency_permit",
+    "name": {
+     "ar": "تصريح الإقامة",
+     "en": "Residency permit"
+    },
+    "needed_if": {
+     "field": "nationality",
+     "equals": "other"
+    },
+    "read": [],
+    "sets": []
+   },
+   {
+    "type": "proof_of_address",
+    "name": {
+     "ar": "إثبات العنوان",
+     "en": "Proof of address"
+    },
+    "months": 3,
+    "read": [],
+    "sets": []
+   },
+   {
+    "type": "salary_certificate",
+    "name": {
+     "ar": "شهادة الراتب",
+     "en": "Salary certificate"
+    },
+    "needed_if": {
+     "field": "employment_status",
+     "equals": "salaried_employee"
+    },
+    "read": [],
+    "sets": []
+   }
+  ],
+  "checks": []
+ }
+}
